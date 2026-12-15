@@ -42,8 +42,9 @@ test("Chinese UI has thirteen levels and consistent basic elements", async ({ pa
   await expect(page.getByRole("heading", { name: "掼蛋记分板", exact: true })).toBeVisible();
   await expect(page.locator(".brand-mark")).toBeVisible();
   await expect(page.locator("#red-card .score-kicker")).toHaveText("当前级数");
-  await expect(page.locator("#red-ladder .level-chip")).toHaveCount(13);
-  await expect(page.locator("#red-ladder .level-chip").last()).toHaveText("A");
+  await expect(page.locator(".ladder-wrap")).toHaveCount(0);
+  await expect(page.locator("#red-victory")).toBeVisible();
+  await expect(page.locator("#red-victory")).toBeDisabled();
   await expect(page.locator(".versus")).toBeVisible();
   const resetWrap = await page.locator(".reset-ring-wrap").boundingBox();
   const resetIcon = await page.locator(".reset-icon").boundingBox();
@@ -96,12 +97,18 @@ test("cap morphs into hold-to-return and failure resets only that team", async (
   await reachCap(page, "red");
   await expect(page.locator("#blue-score")).toHaveText("3");
   const plusBox = await page.locator("#red-plus").boundingBox();
+  const originSymbol = await page.locator("#red-plus .button-symbol").boundingBox();
+  const originIcon = await page.locator("#red-plus .origin-icon").boundingBox();
+  expect(Math.abs(originSymbol.x + originSymbol.width / 2 - originIcon.x - originIcon.width / 2)).toBeLessThanOrEqual(.1);
+  expect(Math.abs(originSymbol.y + originSymbol.height / 2 - originIcon.y - originIcon.height / 2)).toBeLessThanOrEqual(.1);
   const session = await page.context().newCDPSession(page);
   await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: plusBox.x + plusBox.width / 2, y: plusBox.y + plusBox.height / 2 }] });
   await page.waitForTimeout(400);
   await expect(page.locator("#red-plus")).toHaveClass(/hold-button is-holding/);
   await expect(page.locator("#red-plus .hold-mini-ring")).toHaveCSS("opacity", "1");
   await expect(page.locator("#red-plus")).toHaveCSS("animation-name", "holdShake");
+  await expect(page.locator("#red-plus .button-label")).toHaveCSS("animation-name", "holdLabelShake");
+  await expect(page.locator("#red-plus .button-symbol")).toHaveCSS("animation-name", "holdIconShake");
   const progressBox = await page.locator("#red-plus .hold-mini-ring").boundingBox();
   expect(progressBox.x).toBeGreaterThanOrEqual(plusBox.x);
   expect(progressBox.y).toBeGreaterThanOrEqual(plusBox.y);
@@ -159,7 +166,7 @@ test("short reset is inert and real long touch resets all match state", async ({
   await page.locator("#blue-plus").tap();
   await page.locator("#reset-button").tap();
   await expect(page.locator("#blue-score")).toHaveText("3");
-  await touchHold(page, "#reset-button");
+  await touchHold(page, "#reset-button", 1100);
   await expect(page.locator("#blue-score")).toHaveText("2");
   await expect(page.locator("#red-dealer")).toHaveText("庄");
 });
@@ -238,9 +245,11 @@ test("unlimited disables stepper and removes the cap", async ({ page }) => {
 test("manual visual orientation survives viewport rotation and reload", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator("#app-shell")).toHaveAttribute("data-orientation", "landscape");
+  await expect(page.locator("#orientation-label")).toHaveText("切换竖屏");
   await expect(page.locator("#app-shell")).toHaveCSS("transform", /matrix\(0, 1, -1, 0/);
   await page.locator("#orientation-button").tap();
   await expect(page.locator("#app-shell")).toHaveAttribute("data-orientation", "portrait");
+  await expect(page.locator("#orientation-label")).toHaveText("切换横屏");
   await page.waitForTimeout(500);
   await expect(page.locator("#app-shell")).toHaveCSS("transform", /matrix\(1, 0, 0, 1/);
   await page.setViewportSize({ width: 844, height: 390 });
@@ -315,14 +324,24 @@ test("A controls fit the smallest portrait and landscape cards", async ({ page }
       expect(iconSize).toBeLessThanOrEqual(180);
     }
     const card = await page.locator("#red-card").boundingBox();
+    const controlBoxes = [];
     for (const selector of ["#red-victory", "#red-plus", "#red-minus"]) {
       const control = await page.locator(selector).boundingBox();
+      controlBoxes.push(control);
       expect(control.x).toBeGreaterThanOrEqual(card.x - 1);
       expect(control.x + control.width).toBeLessThanOrEqual(card.x + card.width + 1);
       expect(control.y + control.height).toBeLessThanOrEqual(card.y + card.height + 1);
     }
+    expect(controlBoxes[0].width).toBeCloseTo(controlBoxes[1].width, 1);
+    expect(controlBoxes[0].width).toBeCloseTo(controlBoxes[2].width, 1);
+    expect(controlBoxes[0].height).toBeCloseTo(controlBoxes[1].height, 1);
+    expect(controlBoxes[0].height).toBeCloseTo(controlBoxes[2].height, 1);
+    if (desired === "landscape") {
+      expect(controlBoxes[0].y).toBeCloseTo(controlBoxes[1].y, 1);
+      expect(controlBoxes[0].y).toBeCloseTo(controlBoxes[2].y, 1);
+    }
     await page.screenshot({ path: testInfo.outputPath(`a-layout-${width}x${height}.png`) });
-    await touchHold(page, "#reset-button");
+    await touchHold(page, "#reset-button", 1100);
   }
 });
 
@@ -338,13 +357,17 @@ test("eight phone layouts stay within their cards and capture visual reviews", a
     }
     await expect(page.locator("#app-shell")).toHaveAttribute("data-orientation", desired);
     for (const team of ["red", "blue"]) {
-      await expect(page.locator(`#${team}-card .ladder-wrap`)).toBeVisible();
+      await expect(page.locator(`#${team}-victory`)).toBeVisible();
+      await expect(page.locator(`#${team}-victory`)).toBeDisabled();
       const card = await page.locator(`#${team}-card`).boundingBox();
       const plus = await page.locator(`#${team}-plus`).boundingBox();
       expect(plus.x).toBeGreaterThanOrEqual(card.x - 1);
       expect(plus.x + plus.width).toBeLessThanOrEqual(card.x + card.width + 1);
       expect(plus.y + plus.height).toBeLessThanOrEqual(card.y + card.height + 1);
     }
+    const redCard = await page.locator("#red-card").boundingBox();
+    const blueCard = await page.locator("#blue-card").boundingBox();
+    expect(Math.abs(redCard.x + redCard.width - blueCard.x)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: testInfo.outputPath(`layout-${width}x${height}.png`) });
   }
 });

@@ -13,8 +13,9 @@ import {
 } from "./game.js";
 
 const HOLD_DURATION = 1000;
-const RESET_HOLD_DURATION = 1500;
+const RESET_HOLD_DURATION = 1000;
 const RING_LENGTH = 113.1;
+const ORIGIN_ICON = '<svg class="origin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
 const shell = document.getElementById("app-shell");
 const board = document.getElementById("board");
 const particleLayer = document.getElementById("particle-layer");
@@ -43,8 +44,6 @@ const ui = Object.fromEntries(TEAMS.map(team => [team, {
   victory: document.getElementById(`${team}-victory`),
   plus: document.getElementById(`${team}-plus`),
   minus: document.getElementById(`${team}-minus`),
-  ladder: document.getElementById(`${team}-ladder`),
-  progress: document.getElementById(`${team}-progress`),
   effects: document.getElementById(`${team}-effects`)
 }]));
 
@@ -78,25 +77,12 @@ function announce(message) {
   window.setTimeout(() => { announcer.textContent = message; }, 20);
 }
 
-function buildLadders() {
-  for (const team of TEAMS) {
-    const fragment = document.createDocumentFragment();
-    LEVELS.forEach((level, index) => {
-      const chip = document.createElement("span");
-      chip.className = "level-chip";
-      chip.textContent = level;
-      chip.dataset.index = String(index);
-      fragment.appendChild(chip);
-    });
-    ui[team].ladder.appendChild(fragment);
-  }
-}
-
 function render() {
   shell.dataset.orientation = state.orientation;
   const nextOrientation = state.orientation === "landscape" ? "竖屏" : "横屏";
   orientationButton.setAttribute("aria-label", `切换${nextOrientation}`);
   orientationButton.title = `切换${nextOrientation}`;
+  document.getElementById("orientation-label").textContent = `切换${nextOrientation}`;
 
   for (const team of TEAMS) {
     const elements = ui[team];
@@ -116,15 +102,13 @@ function render() {
     elements.dealer.disabled = isDealer;
     elements.dealer.textContent = isDealer ? "庄" : "切换庄";
     elements.dealer.setAttribute("aria-label", isDealer ? `${teamName(team)}是庄家` : `切换${teamName(team)}为庄家`);
-    elements.victory.style.visibility = atA ? "visible" : "hidden";
-    elements.victory.setAttribute("aria-hidden", String(!atA));
     elements.victory.disabled = !atA;
     elements.plus.classList.toggle("is-origin", atCap);
     elements.plus.classList.toggle("hold-button", atCap);
 
     if (atCap) {
       label.textContent = "回到原点";
-      symbol.textContent = "↺";
+      symbol.innerHTML = ORIGIN_ICON;
       elements.plus.dataset.holdAction = "return-origin";
       elements.plus.setAttribute("aria-label", `长按让${teamName(team)}回到 2`);
     } else {
@@ -136,13 +120,7 @@ function render() {
     const previousLabel = atA ? teamState.attempt === 1 ? "回到 K" : "上一次尖刀" : "减分";
     elements.minus.querySelector(".button-label").textContent = previousLabel;
     elements.minus.setAttribute("aria-label", `${teamName(team)}${previousLabel}`);
-    elements.progress.textContent = `${String(teamState.level + 1).padStart(2, "0")} / ${LEVELS.length}`;
-    elements.ladder.querySelectorAll(".level-chip").forEach((chip, index) => {
-      chip.classList.toggle("complete", index < teamState.level);
-      chip.classList.toggle("current", index === teamState.level);
-      if (index === teamState.level) chip.setAttribute("aria-current", "step");
-      else chip.removeAttribute("aria-current");
-    });
+
   }
 }
 
@@ -494,7 +472,6 @@ document.addEventListener("keydown", event => {
   else if (!settingsScreen.hidden) closeSettings();
 });
 
-buildLadders();
 render();
 applyOrientationLayout(false);
 saveState();

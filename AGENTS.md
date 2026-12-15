@@ -39,5 +39,5 @@ cd android && ./gradlew test lintRelease
 ## 文档与交付
 
 - 用户安装步骤维护在 `README.md`，真机验收步骤维护在 `docs/ACCEPTANCE.md`。
-- Release 交付 `Guandan-Scoreboard-Android.apk` 和 `Guandan-Scoreboard-iOS-PWA.zip`。
+- Release 交付 `Guandan-Scoreboard-Android-v<versionName>.apk` 和 `Guandan-Scoreboard-iOS-PWA.zip`。
 - 最终检查 Git 状态、APK V2 签名、zipalign、PWA ZIP 完整性和交付文件 SHA-256。

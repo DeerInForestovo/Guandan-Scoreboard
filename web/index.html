@@ -40,6 +40,7 @@
             <button class="icon-button orientation-button" id="orientation-button" type="button" aria-label="切换竖屏" title="切换竖屏">
               <svg class="phone-portrait" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 18.5h4"/></svg>
               <svg class="phone-landscape" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M5.5 10v4"/></svg>
+              <span class="orientation-label" id="orientation-label">切换竖屏</span>
             </button>
             <button class="hold-button reset-button" id="reset-button" type="button" data-hold-action="reset" aria-label="长按重置" title="长按重置">
               <span class="reset-ring-wrap" aria-hidden="true">
@@ -66,16 +67,12 @@
               <div class="score-line" id="red-score" aria-label="红队当前 2">2</div>
               <div class="attempt-label" id="red-attempt" aria-hidden="true">第 1 次尖刀</div>
             </div>
-            <button class="hold-button victory-button" id="red-victory" type="button" data-team="red" data-hold-action="victory" aria-hidden="true">
-              <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
-            </button>
             <div class="score-controls">
+              <button class="hold-button victory-button" id="red-victory" type="button" data-team="red" data-hold-action="victory" disabled>
+                <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
+              </button>
               <button class="score-button plus" id="red-plus" type="button" data-team="red" aria-label="红队加分"><span class="button-symbol" aria-hidden="true">+</span><span class="button-label">加分</span><span class="hold-mini-ring" aria-hidden="true"></span></button>
               <button class="score-button minus" id="red-minus" type="button" data-team="red" aria-label="红队减分"><span class="button-symbol" aria-hidden="true">−</span><span class="button-label">减分</span></button>
-            </div>
-            <div class="ladder-wrap">
-              <div class="ladder-heading"><span>升级路线</span><span id="red-progress">01 / 13</span></div>
-              <div class="ladder" id="red-ladder" aria-label="红队升级路线"></div>
             </div>
             <div class="card-effects" id="red-effects" aria-hidden="true"></div>
           </section>
@@ -96,16 +93,12 @@
               <div class="score-line" id="blue-score" aria-label="蓝队当前 2">2</div>
               <div class="attempt-label" id="blue-attempt" aria-hidden="true">第 1 次尖刀</div>
             </div>
-            <button class="hold-button victory-button" id="blue-victory" type="button" data-team="blue" data-hold-action="victory" aria-hidden="true">
-              <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
-            </button>
             <div class="score-controls">
+              <button class="hold-button victory-button" id="blue-victory" type="button" data-team="blue" data-hold-action="victory" disabled>
+                <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
+              </button>
               <button class="score-button plus" id="blue-plus" type="button" data-team="blue" aria-label="蓝队加分"><span class="button-symbol" aria-hidden="true">+</span><span class="button-label">加分</span><span class="hold-mini-ring" aria-hidden="true"></span></button>
               <button class="score-button minus" id="blue-minus" type="button" data-team="blue" aria-label="蓝队减分"><span class="button-symbol" aria-hidden="true">−</span><span class="button-label">减分</span></button>
-            </div>
-            <div class="ladder-wrap">
-              <div class="ladder-heading"><span>升级路线</span><span id="blue-progress">01 / 13</span></div>
-              <div class="ladder" id="blue-ladder" aria-label="蓝队升级路线"></div>
             </div>
             <div class="card-effects" id="blue-effects" aria-hidden="true"></div>
           </section>
