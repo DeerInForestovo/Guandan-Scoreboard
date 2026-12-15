@@ -1,0 +1,9 @@
+{
+  "appId": "com.kuangliang.guandan",
+  "appName": "掼蛋记分板",
+  "webDir": "web",
+  "backgroundColor": "#080d18",
+  "android": {
+    "allowMixedContent": false
+  }
+}

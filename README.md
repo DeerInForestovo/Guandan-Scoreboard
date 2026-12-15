@@ -1,0 +1,101 @@
+# 掼蛋记分板
+
+红蓝两队掼蛋升级记分板，支持庄家、尖刀次数、胜利与归零动画、手动横竖屏、设置持久化。Android 使用 Capacitor 原生壳，iPhone 使用可离线运行的 PWA；两端共用 `web/` 中的界面与规则。
+
+## Release 文件
+
+向 GitHub Release 上传以下两个文件：
+
+- `Guandan-Scoreboard-Android.apk`：Android 安装包。
+- `Guandan-Scoreboard-iOS-PWA.zip`：iPhone 网页应用部署包。
+
+## Android 安装
+
+要求 Android 8.0 或更高版本。
+
+1. 将 `Guandan-Scoreboard-Android.apk` 下载到手机。
+2. 点击 APK，按系统提示允许当前文件管理器或浏览器“安装未知应用”。
+3. 安装后打开“掼蛋记分板”。已有同签名旧版时可直接覆盖安装。
+4. 应用默认横屏。点击重置按钮左侧的手机图标可切换竖屏或横屏，方向由应用自身保持，不依赖系统自动旋转开关。
+
+应用保持全屏和屏幕常亮。加分、重置等操作带有轻震动，具体触感取决于设备。
+
+## iPhone 安装
+
+iOS 版本是 PWA 网页应用，不需要 App Store、开发者证书或公开上架。需要先把部署包放到一个 HTTPS 静态网站，再从 Safari 添加到主屏幕。
+
+1. 解压 `Guandan-Scoreboard-iOS-PWA.zip`，得到包含 `index.html` 的网站目录。
+2. 打开 [Netlify Drop](https://app.netlify.com/drop)，按页面提示登录，将整个网站目录拖入部署区域。也可使用自己的 HTTPS 静态托管。
+3. 部署完成后打开分配的网站地址，确认能看到记分板。
+4. 在 iPhone 上用 **Safari** 打开同一地址。
+5. 点击“分享” → “添加到主屏幕”，并启用“作为网页 App 打开”（不同 iOS 版本的文字可能略有差异）。
+6. 从主屏幕图标启动。首次联网打开并加载完成后，后续可离线使用。
+
+更新时，用新版部署包中的全部文件替换网站原文件，再关闭并重新打开主屏幕应用。分数、庄家、尖刀设置和显示方向保存在当前设备上；清除网站数据会同时清除这些记录。
+
+### iPhone 与 Android 的差异
+
+- iPhone 通过应用内旋转画布保持所选视觉方向；iOS 系统自身仍可能旋转，Android 使用原生方向锁。
+- iPhone 网页不支持震动，所有视觉动画保持一致。
+- iPhone 需要上述 HTTPS 部署和主屏幕安装步骤，Android 直接安装 APK。
+
+## 基本操作
+
+- 普通“加分 / 减分”每次移动一级，牌级为 `2、3……10、J、Q、K、A`。
+- 加分或增加尖刀次数会使操作队成为庄家；减分和“上一次尖刀”仅用于纠正，不改变庄家。
+- 当前庄家显示“庄”和流动发光描边；另一队可点击“切换庄”。
+- 到达 A 时自动进入“第 1 次尖刀”，可长按“获得胜利”、点击“下一次尖刀”或“上一次尖刀”。
+- 到达尖刀次数上限后，按钮变为长按“回到原点”。默认上限为 3 次，可在设置中修改或设为无限。
+- 达到上限的庄家准备切给另一队时，应用会要求确认；确定后原庄家回到 2。
+- 长按“获得胜利”播放庆祝动画，随后两队回到 2，红队成为庄家。
+- 长按右上角“重置”约 1.5 秒，两队回到 2，红队成为庄家；设置和方向保留。
+- 点击标题旁的齿轮设置尖刀允许次数。任何有效修改都需要点击“保存并重置记分”才会生效。
+
+## 本地开发
+
+要求 Node.js 22+、npm；Android 构建另需 JDK、Android SDK 和 Capacitor 所需环境。
+
+```bash
+npm ci
+npm test
+npx playwright install chromium
+npm run test:ui
+```
+
+### iOS PWA
+
+```bash
+npm run build:ios
+npm run serve
+```
+
+访问 `http://127.0.0.1:8765`。发布目录为 `dist/ios/`，直接修改 `web/` 或 `ios/` 后重新构建。
+
+### Android
+
+```bash
+export ANDROID_HOME=/path/to/Android/Sdk
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+npm run build
+cd android
+./gradlew test lintRelease
+```
+
+APK 输出到 `android/app/build/outputs/apk/release/app-release.apk`。
+
+Release 签名文件默认从 `~/.guandan-scoreboard/signing/keystore.properties` 读取，也可通过 `GUANDAN_SIGNING_DIR` 指定目录。配置需要 `storeFile`、`storePassword`、`keyAlias`、`keyPassword` 四项；密钥与密码不要提交到仓库。
+
+## 源码结构
+
+- `web/`：两版唯一的 HTML、CSS、规则状态机和交互逻辑。
+- `android/`：Capacitor Android 原生壳，负责全屏、常亮和原生方向锁。
+- `ios/`：PWA manifest、离线 Service Worker、图标和部署响应头。
+- `tests/`：Node 规则测试及 Playwright 触屏、布局、持久化和离线测试。
+- `docs/ACCEPTANCE.md`：手机验收清单和平台差异。
+- `AGENTS.md`：后续开发与维护约定。
+
+详细操作验收见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。
+
+## License
+
+MIT

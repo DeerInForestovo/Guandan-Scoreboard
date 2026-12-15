@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="掼蛋记分">
+  <meta name="application-name" content="掼蛋记分板">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>掼蛋记分板</title>
+</head>
+<body>
+  <div class="app-shell" id="app-shell" data-orientation="landscape">
+    <div class="ambient" aria-hidden="true">
+      <div class="glow red"></div>
+      <div class="glow blue"></div>
+    </div>
+
+    <section class="screen" id="score-screen" aria-label="记分板">
+      <div class="app">
+        <header class="topbar">
+          <div class="title-group">
+            <div class="brand-mark" aria-hidden="true">
+              <span class="brand-card back">A</span>
+              <span class="brand-card front">♠</span>
+            </div>
+            <h1>掼蛋记分板</h1>
+            <button class="icon-button" id="settings-button" type="button" aria-label="设置" title="设置">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="M19.1 13.5a7.7 7.7 0 0 0 .05-1.5c0-.51-.04-1.01-.12-1.5l2.1-1.63-2-3.46-2.58 1.04a8 8 0 0 0-2.58-1.5L13.6 2h-4l-.39 2.95a8 8 0 0 0-2.57 1.5L4.05 5.4l-2 3.46 2.16 1.65a7.8 7.8 0 0 0 0 3l-2.16 1.65 2 3.46 2.59-1.04a8 8 0 0 0 2.57 1.5L9.6 22h4l.37-2.92a8 8 0 0 0 2.58-1.5l2.58 1.04 2-3.46-2.03-1.66Z"/></svg>
+            </button>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button orientation-button" id="orientation-button" type="button" aria-label="切换竖屏" title="切换竖屏">
+              <svg class="phone-portrait" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 18.5h4"/></svg>
+              <svg class="phone-landscape" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M5.5 10v4"/></svg>
+            </button>
+            <button class="hold-button reset-button" id="reset-button" type="button" data-hold-action="reset" aria-label="长按重置" title="长按重置">
+              <span class="reset-ring-wrap" aria-hidden="true">
+                <svg class="reset-ring" viewBox="0 0 40 40"><circle class="ring-track" cx="20" cy="20" r="18"/><circle class="ring-progress" id="reset-ring-progress" cx="20" cy="20" r="18"/></svg>
+                <span class="reset-icon">↻</span>
+              </span>
+              <span class="reset-copy">长按重置</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="board" id="board">
+          <section class="team-card red is-dealer" id="red-card" data-watermark="♥" aria-label="红队记分区">
+            <span class="dealer-frame" aria-hidden="true"></span>
+            <div class="team-header">
+              <div class="team-identity">
+                <span class="team-emblem" aria-hidden="true">♥</span>
+                <h2 class="team-name">红队</h2>
+              </div>
+              <button class="dealer-button" id="red-dealer" type="button" data-team="red" disabled>庄</button>
+            </div>
+            <div class="score-zone">
+              <div class="score-kicker">当前级数</div>
+              <div class="score-line" id="red-score" aria-label="红队当前 2">2</div>
+              <div class="attempt-label" id="red-attempt" hidden>第 1 次尖刀</div>
+            </div>
+            <button class="hold-button victory-button" id="red-victory" type="button" data-team="red" data-hold-action="victory" hidden>
+              <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
+            </button>
+            <div class="score-controls">
+              <button class="score-button plus" id="red-plus" type="button" data-team="red" aria-label="红队加分"><span class="button-symbol" aria-hidden="true">+</span><span class="button-label">加分</span><span class="hold-mini-ring" aria-hidden="true"></span></button>
+              <button class="score-button minus" id="red-minus" type="button" data-team="red" aria-label="红队减分"><span class="button-symbol" aria-hidden="true">−</span><span class="button-label">减分</span></button>
+            </div>
+            <div class="ladder-wrap">
+              <div class="ladder-heading"><span>升级路线</span><span id="red-progress">01 / 13</span></div>
+              <div class="ladder" id="red-ladder" aria-label="红队升级路线"></div>
+            </div>
+            <div class="card-effects" id="red-effects" aria-hidden="true"></div>
+          </section>
+
+          <div class="versus" aria-hidden="true">VS</div>
+
+          <section class="team-card blue" id="blue-card" data-watermark="♠" aria-label="蓝队记分区">
+            <span class="dealer-frame" aria-hidden="true"></span>
+            <div class="team-header">
+              <div class="team-identity">
+                <span class="team-emblem" aria-hidden="true">♠</span>
+                <h2 class="team-name">蓝队</h2>
+              </div>
+              <button class="dealer-button" id="blue-dealer" type="button" data-team="blue">切换庄</button>
+            </div>
+            <div class="score-zone">
+              <div class="score-kicker">当前级数</div>
+              <div class="score-line" id="blue-score" aria-label="蓝队当前 2">2</div>
+              <div class="attempt-label" id="blue-attempt" hidden>第 1 次尖刀</div>
+            </div>
+            <button class="hold-button victory-button" id="blue-victory" type="button" data-team="blue" data-hold-action="victory" hidden>
+              <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
+            </button>
+            <div class="score-controls">
+              <button class="score-button plus" id="blue-plus" type="button" data-team="blue" aria-label="蓝队加分"><span class="button-symbol" aria-hidden="true">+</span><span class="button-label">加分</span><span class="hold-mini-ring" aria-hidden="true"></span></button>
+              <button class="score-button minus" id="blue-minus" type="button" data-team="blue" aria-label="蓝队减分"><span class="button-symbol" aria-hidden="true">−</span><span class="button-label">减分</span></button>
+            </div>
+            <div class="ladder-wrap">
+              <div class="ladder-heading"><span>升级路线</span><span id="blue-progress">01 / 13</span></div>
+              <div class="ladder" id="blue-ladder" aria-label="蓝队升级路线"></div>
+            </div>
+            <div class="card-effects" id="blue-effects" aria-hidden="true"></div>
+          </section>
+        </main>
+      </div>
+    </section>
+
+    <section class="screen settings-page" id="settings-screen" aria-label="设置" hidden>
+      <header class="settings-header">
+        <button class="icon-button" id="settings-back" type="button" aria-label="返回" title="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+        <h1>设置</h1>
+      </header>
+      <main class="settings-content">
+        <section class="settings-section">
+          <h2>游戏逻辑</h2>
+          <div class="setting-card">
+            <div class="setting-row">
+              <label for="attempt-input">尖刀允许次数</label>
+              <div class="number-stepper">
+                <input id="attempt-input" type="text" inputmode="numeric" pattern="[0-9]*" value="3" autocomplete="off" aria-label="尖刀允许次数">
+                <button id="attempt-minus" type="button" aria-label="减少尖刀允许次数">−</button>
+                <button id="attempt-plus" type="button" aria-label="增加尖刀允许次数">+</button>
+              </div>
+            </div>
+            <div class="setting-row unlimited-row">
+              <label for="unlimited-input">无限</label>
+              <input class="switch-input" id="unlimited-input" type="checkbox" role="switch">
+            </div>
+            <div class="settings-save-row">
+              <button class="save-settings" id="save-settings" type="button" hidden>保存并重置记分</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div class="entry-overlay" id="entry-overlay" data-team="red" hidden aria-live="polite">
+      <div class="entry-slash" aria-hidden="true"></div>
+      <div class="entry-card-icon" aria-hidden="true">♥</div>
+      <div class="entry-copy"><span id="entry-team">红队</span><strong id="entry-attempt">第 1 次尖刀</strong></div>
+    </div>
+
+    <div class="victory-overlay" id="victory-overlay" data-team="red" hidden aria-live="polite">
+      <div class="victory-rays" aria-hidden="true"></div>
+      <div class="victory-crown" aria-hidden="true">♛</div>
+      <strong id="victory-team">红队获胜</strong>
+      <span>新一局即将开始</span>
+    </div>
+
+    <div class="modal-backdrop" id="dealer-confirm" hidden>
+      <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <div class="confirm-icon" aria-hidden="true">!</div>
+        <h2 id="confirm-title">确认切换庄家</h2>
+        <p id="confirm-message"></p>
+        <div class="confirm-actions">
+          <button id="confirm-cancel" type="button">取消</button>
+          <button id="confirm-accept" type="button">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="particle-layer" id="particle-layer" aria-hidden="true"></div>
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
