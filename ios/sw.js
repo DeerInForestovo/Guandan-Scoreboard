@@ -1,4 +1,4 @@
-const CACHE_NAME = "guandan-scoreboard-v5";
+const CACHE_NAME = "guandan-scoreboard-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
