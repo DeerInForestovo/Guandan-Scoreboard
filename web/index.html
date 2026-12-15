@@ -44,7 +44,7 @@
             <button class="hold-button reset-button" id="reset-button" type="button" data-hold-action="reset" aria-label="长按重置" title="长按重置">
               <span class="reset-ring-wrap" aria-hidden="true">
                 <svg class="reset-ring" viewBox="0 0 40 40"><circle class="ring-track" cx="20" cy="20" r="18"/><circle class="ring-progress" id="reset-ring-progress" cx="20" cy="20" r="18"/></svg>
-                <span class="reset-icon">↻</span>
+                <svg class="reset-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
               </span>
               <span class="reset-copy">长按重置</span>
             </button>
@@ -64,9 +64,9 @@
             <div class="score-zone">
               <div class="score-kicker">当前级数</div>
               <div class="score-line" id="red-score" aria-label="红队当前 2">2</div>
-              <div class="attempt-label" id="red-attempt" hidden>第 1 次尖刀</div>
+              <div class="attempt-label" id="red-attempt" aria-hidden="true">第 1 次尖刀</div>
             </div>
-            <button class="hold-button victory-button" id="red-victory" type="button" data-team="red" data-hold-action="victory" hidden>
+            <button class="hold-button victory-button" id="red-victory" type="button" data-team="red" data-hold-action="victory" aria-hidden="true">
               <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
             </button>
             <div class="score-controls">
@@ -94,9 +94,9 @@
             <div class="score-zone">
               <div class="score-kicker">当前级数</div>
               <div class="score-line" id="blue-score" aria-label="蓝队当前 2">2</div>
-              <div class="attempt-label" id="blue-attempt" hidden>第 1 次尖刀</div>
+              <div class="attempt-label" id="blue-attempt" aria-hidden="true">第 1 次尖刀</div>
             </div>
-            <button class="hold-button victory-button" id="blue-victory" type="button" data-team="blue" data-hold-action="victory" hidden>
+            <button class="hold-button victory-button" id="blue-victory" type="button" data-team="blue" data-hold-action="victory" aria-hidden="true">
               <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
             </button>
             <div class="score-controls">
@@ -152,7 +152,7 @@
       <div class="victory-rays" aria-hidden="true"></div>
       <div class="victory-crown" aria-hidden="true">♛</div>
       <strong id="victory-team">红队获胜</strong>
-      <span>新一局即将开始</span>
+      <button class="new-game-button" id="new-game-button" type="button">开始新一局</button>
     </div>
 
     <div class="modal-backdrop" id="dealer-confirm" hidden>

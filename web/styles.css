@@ -94,14 +94,14 @@ button:disabled { cursor: default; }
 
 .hold-button { --hold-progress: 0; position: relative; overflow: hidden; touch-action: none; }
 .hold-button::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--gold-rgb), .24), rgba(var(--gold-rgb), .06)); transform: scaleX(var(--hold-progress)); transform-origin: left; pointer-events: none; }
-.hold-button.is-holding { border-color: rgba(var(--gold-rgb), .65) !important; }
+.hold-button.is-holding { border-color: rgba(var(--gold-rgb), .65) !important; animation: holdShake .16s linear infinite !important; }
 .reset-button { display: flex; align-items: center; gap: 7px; min-width: 126px; height: 44px; padding: 0 12px 0 5px; border: 1px solid var(--line); border-radius: 22px; color: #d4dbe7; background: rgba(255,255,255,.035); cursor: pointer; }
 .reset-ring-wrap { position: relative; display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; }
 .reset-ring { position: absolute; inset: 0; width: 36px; height: 36px; transform: rotate(-90deg); }
 .reset-ring circle { fill: none; stroke-width: 2; }
 .ring-track { stroke: rgba(255,255,255,.12); }
 .ring-progress { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; }
-.reset-icon { position: relative; display: grid; place-items: center; width: 100%; height: 100%; color: #e5e9f1; font-size: 20px; line-height: 1; }
+.reset-icon { position: relative; width: 20px; height: 20px; color: #e5e9f1; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .is-holding .reset-icon { animation: resetSpin 1.5s linear; color: var(--gold); }
 .reset-copy { position: relative; white-space: nowrap; font-size: 12px; }
 
@@ -123,13 +123,14 @@ button:disabled { cursor: default; }
   border-radius: 25px;
   background: radial-gradient(ellipse at 50% 35%, rgba(var(--team-rgb), .14), transparent 56%), linear-gradient(145deg, rgba(var(--team-rgb), .075), rgba(16,23,38,.9) 48%, rgba(13,20,34,.94));
   box-shadow: inset 0 1px rgba(255,255,255,.055), 0 24px 70px rgba(0,0,0,.2);
-  transition: border-color .3s, box-shadow .4s, filter .3s;
+  filter: brightness(.7) saturate(.78);
+  transition: border-color .3s, box-shadow .4s, filter .4s;
 }
 .team-card.blue { --team: var(--blue); --team-bright: var(--blue-bright); --team-rgb: var(--blue-rgb); }
 .team-card::before { content: ""; position: absolute; z-index: -1; width: 280px; height: 280px; right: -100px; top: -110px; border: 1px solid rgba(var(--team-rgb), .13); border-radius: 50%; box-shadow: 0 0 0 44px rgba(var(--team-rgb), .025), 0 0 0 88px rgba(var(--team-rgb), .018); }
 .team-card::after { content: attr(data-watermark); position: absolute; z-index: -1; right: 20px; top: 36px; color: rgba(var(--team-rgb), .035); font-family: Georgia, serif; font-size: min(24vw, 270px); line-height: 1; transform: rotate(10deg); }
 .dealer-frame { position: absolute; z-index: 4; inset: 0; padding: 2px; border-radius: inherit; background: conic-gradient(from var(--dealer-angle), transparent 0 18%, rgba(var(--team-rgb), .15) 26%, rgba(var(--team-rgb), 1) 34%, #fff 35%, rgba(var(--team-rgb), .25) 40%, transparent 48% 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; pointer-events: none; transition: opacity .45s; }
-.team-card.is-dealer { border-color: rgba(var(--team-rgb), .48); box-shadow: inset 0 0 50px rgba(var(--team-rgb), .055), 0 20px 65px rgba(var(--team-rgb), .1); }
+.team-card.is-dealer { border-color: rgba(var(--team-rgb), .75); background: radial-gradient(ellipse at 50% 35%, rgba(var(--team-rgb), .24), transparent 60%), linear-gradient(145deg, rgba(var(--team-rgb), .13), rgba(16,23,38,.88) 52%, rgba(13,20,34,.94)); box-shadow: inset 0 0 70px rgba(var(--team-rgb), .12), 0 0 38px rgba(var(--team-rgb), .2), 0 20px 65px rgba(var(--team-rgb), .16); filter: brightness(1.08) saturate(1.12); }
 .team-card.is-dealer .dealer-frame { opacity: 1; animation: dealerAngle 7s linear infinite; }
 .team-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 9px; }
 .team-identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -145,8 +146,8 @@ button:disabled { cursor: default; }
 .score-kicker::before, .score-kicker::after { content: ""; width: 21px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--team-rgb), .7)); }
 .score-kicker::after { transform: rotate(180deg); }
 .score-line { position: relative; display: flex; align-items: center; justify-content: center; min-height: .95em; margin: 7px 0 4px; color: #fff; font-family: "Arial Narrow", "Segoe UI", sans-serif; font-size: clamp(82px, 10.2vw, 164px); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.075em; line-height: .9; text-indent: -.075em; text-shadow: 0 0 40px rgba(var(--team-rgb), .24), 0 8px 24px rgba(0,0,0,.25); transform-origin: center; transition: text-shadow .45s; }
-.is-dealer .score-line { text-shadow: 0 0 22px rgba(var(--team-rgb), .4), 0 0 55px rgba(var(--team-rgb), .3), 0 8px 24px rgba(0,0,0,.25); }
-.attempt-label { min-height: 22px; color: var(--team-bright); font-size: 13px; font-weight: 700; letter-spacing: .08em; animation: attemptReveal .35s ease; }
+.is-dealer .score-line { text-shadow: 0 0 18px rgba(var(--team-rgb), .75), 0 0 52px rgba(var(--team-rgb), .5), 0 8px 24px rgba(0,0,0,.25); }
+.attempt-label { visibility: hidden; min-height: 22px; color: var(--team-bright); font-size: 13px; font-weight: 700; letter-spacing: .08em; animation: attemptReveal .35s ease; }
 .score-line.pop-up { animation: scorePop .5s cubic-bezier(.2,.9,.25,1.35); }
 .score-line.drop-down { animation: scoreDrop .42s ease; }
 .score-line.denied { animation: denied .35s ease; }
@@ -154,7 +155,7 @@ button:disabled { cursor: default; }
 .team-card.flash-down { animation: cardFlashDown .4s ease-out; }
 
 .score-controls { position: relative; z-index: 5; display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
-.score-button, .victory-button { display: flex; align-items: center; justify-content: center; gap: 9px; height: 62px; border: 1px solid rgba(var(--team-rgb), .28); border-radius: 15px; color: #f8faff; background: rgba(var(--team-rgb), .075); cursor: pointer; transition: transform .2s, border-color .25s, background .3s, box-shadow .25s, color .25s; }
+.score-button, .victory-button { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; height: 62px; overflow: hidden; border: 1px solid rgba(var(--team-rgb), .28); border-radius: 15px; color: #f8faff; background: rgba(var(--team-rgb), .075); cursor: pointer; transition: transform .2s, border-color .25s, background .3s, box-shadow .25s, color .25s; }
 .score-button.plus { border-color: rgba(var(--team-rgb), .55); background: linear-gradient(135deg, rgba(var(--team-rgb), .9), rgba(var(--team-rgb), .58)); box-shadow: 0 9px 26px rgba(var(--team-rgb), .16), inset 0 1px rgba(255,255,255,.2); }
 .score-button:hover, .victory-button:hover { transform: translateY(-2px); border-color: rgba(var(--team-rgb), .8); box-shadow: 0 10px 30px rgba(var(--team-rgb), .2); }
 .score-button:active, .victory-button:active { transform: translateY(2px) scale(.97); }
@@ -164,7 +165,7 @@ button:disabled { cursor: default; }
 .button-label { position: relative; font-size: 13px; font-weight: 650; letter-spacing: .07em; white-space: nowrap; }
 .hold-mini-ring { position: absolute; left: 12%; right: 12%; bottom: 5px; height: 2px; border-radius: 2px; background: var(--gold); transform: scaleX(var(--hold-progress)); transform-origin: left; opacity: 0; }
 .is-holding .hold-mini-ring { opacity: 1; }
-.victory-button { position: relative; z-index: 5; width: 100%; height: 43px; margin-bottom: 9px; color: #fff0c9; border-color: rgba(var(--gold-rgb), .45); background: linear-gradient(135deg, rgba(var(--gold-rgb), .17), rgba(var(--gold-rgb), .055)); }
+.victory-button { visibility: hidden; position: relative; z-index: 5; width: 100%; height: 43px; margin-bottom: 9px; color: #fff0c9; border-color: rgba(var(--gold-rgb), .45); background: linear-gradient(135deg, rgba(var(--gold-rgb), .17), rgba(var(--gold-rgb), .055)); }
 .victory-button .button-symbol { font-size: 20px; color: var(--gold); }
 .victory-button .button-label { font-size: 12px; }
 
@@ -245,9 +246,15 @@ button:disabled { cursor: default; }
 .entry-copy strong { color: #fff; font-size: clamp(32px, 8vh, 76px); letter-spacing: .12em; text-indent: .12em; }
 .victory-overlay { --team: var(--red); --team-rgb: var(--red-rgb); z-index: 110; flex-direction: column; gap: 13px; background: radial-gradient(circle, rgba(var(--team-rgb), .32), rgba(5,8,16,.96) 65%); }
 .victory-rays { position: absolute; width: 90vmax; height: 90vmax; background: repeating-conic-gradient(from 0deg, rgba(var(--team-rgb), .08) 0deg 7deg, transparent 7deg 16deg); animation: victoryRotate 18s linear infinite; }
-.victory-crown { position: relative; color: var(--gold); font-size: clamp(58px, 15vh, 120px); filter: drop-shadow(0 0 24px rgba(var(--gold-rgb), .35)); animation: crownIn .8s cubic-bezier(.2,.9,.25,1.3) both; }
+.victory-crown { position: relative; color: var(--gold); font-size: clamp(58px, 15vh, 120px); filter: drop-shadow(0 0 24px rgba(var(--gold-rgb), .35)); animation: crownIn .8s cubic-bezier(.2,.9,.25,1.3) both, crownPulse 2.4s .8s ease-in-out infinite; }
 .victory-overlay strong { position: relative; font-size: clamp(38px, 10vh, 86px); letter-spacing: .15em; text-indent: .15em; animation: entryCopy .9s .1s both; }
-.victory-overlay > span { position: relative; color: #d7deeb; font-size: 14px; letter-spacing: .18em; }
+.new-game-button { position: relative; min-width: 168px; height: 50px; margin-top: 14px; padding: 0 24px; border: 1px solid rgba(var(--gold-rgb), .65); border-radius: 25px; color: #211808; background: var(--gold); box-shadow: 0 0 28px rgba(var(--gold-rgb), .18); font-size: 15px; font-weight: 750; letter-spacing: .1em; cursor: pointer; animation: newGamePulse 2s ease-in-out infinite; }
+.new-game-button:active { transform: scale(.95); }
+.entry-overlay.is-leaving, .victory-overlay.is-leaving { animation: overlayOut .35s ease forwards; }
+.app-shell[data-orientation="portrait"] .entry-card-icon { font-size: min(24vh, 180px); }
+.app-shell[data-orientation="portrait"] .entry-copy { gap: 10px; }
+.app-shell[data-orientation="portrait"] .entry-copy span { font-size: clamp(20px, 4vh, 30px); }
+.app-shell[data-orientation="portrait"] .entry-copy strong { font-size: clamp(26px, 5vh, 40px); }
 
 .modal-backdrop { position: absolute; z-index: 120; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(2,5,12,.72); backdrop-filter: blur(8px); animation: overlayIn .2s ease; }
 .confirm-dialog { width: min(440px, 100%); padding: 26px; border: 1px solid rgba(var(--gold-rgb), .25); border-radius: 22px; background: linear-gradient(145deg, #182238, #101726); box-shadow: 0 28px 90px rgba(0,0,0,.5); animation: dialogIn .28s cubic-bezier(.2,.8,.2,1); }
@@ -305,7 +312,11 @@ button:disabled { cursor: default; }
   .victory-button .button-symbol { font-size: 16px; }
   .button-symbol { font-size: 21px; }
   .button-label, .victory-button .button-label { font-size: 11px; }
-  .ladder-wrap { display: none; }
+  .ladder-wrap { display: block; margin-top: 6px; padding-top: 5px; }
+  .ladder-heading { display: none; }
+  .ladder { gap: 2px; }
+  .level-chip { height: 16px; border-radius: 4px; font-size: 6px; }
+  .level-chip.current { transform: translateY(-1px) scale(1.04); }
   .versus { width: 45px; height: 45px; font-size: 13px; }
 }
 @container (max-width: 680px) and (orientation: landscape) {
@@ -364,6 +375,10 @@ button:disabled { cursor: default; }
 }
 
 @keyframes breathe { to { opacity: .16; transform: scale(1.12) translateY(-2%); } }
+@keyframes holdShake { 0%,100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-.7px, .3px) rotate(-.25deg); } 75% { transform: translate(.7px, -.3px) rotate(.25deg); } }
+@keyframes overlayOut { to { opacity: 0; } }
+@keyframes crownPulse { 0%,100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 20px rgba(var(--gold-rgb), .3)); } 50% { transform: translateY(-8px) scale(1.05); filter: drop-shadow(0 0 34px rgba(var(--gold-rgb), .55)); } }
+@keyframes newGamePulse { 0%,100% { box-shadow: 0 0 20px rgba(var(--gold-rgb), .12); } 50% { box-shadow: 0 0 36px rgba(var(--gold-rgb), .34); } }
 @keyframes dealerAngle { to { --dealer-angle: 360deg; } }
 @keyframes resetSpin { to { transform: rotate(-360deg); } }
 @keyframes scorePop { 0% { transform: scale(1); } 38% { transform: scale(1.17) translateY(-7px); color: var(--team-bright); } 100% { transform: scale(1); } }

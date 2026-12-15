@@ -12,7 +12,8 @@ import {
   validSettings
 } from "./game.js";
 
-const HOLD_DURATION = 1500;
+const HOLD_DURATION = 1000;
+const RESET_HOLD_DURATION = 1500;
 const RING_LENGTH = 113.1;
 const shell = document.getElementById("app-shell");
 const board = document.getElementById("board");
@@ -51,7 +52,7 @@ let state = loadState();
 let hold = null;
 let pendingAction = null;
 let entryTimer = 0;
-let victoryTimer = 0;
+let entryLeaveTimer = 0;
 const suppressClickUntil = new WeakMap();
 
 function loadState() {
@@ -108,14 +109,18 @@ function render() {
 
     elements.score.textContent = LEVELS[teamState.level];
     elements.score.setAttribute("aria-label", `${teamName(team)}当前 ${LEVELS[teamState.level]}${atA ? `，第 ${teamState.attempt} 次尖刀` : ""}`);
-    elements.attempt.hidden = !atA;
+    elements.attempt.style.visibility = atA ? "visible" : "hidden";
+    elements.attempt.setAttribute("aria-hidden", String(!atA));
     elements.attempt.textContent = `第 ${teamState.attempt} 次尖刀`;
     elements.card.classList.toggle("is-dealer", isDealer);
     elements.dealer.disabled = isDealer;
     elements.dealer.textContent = isDealer ? "庄" : "切换庄";
     elements.dealer.setAttribute("aria-label", isDealer ? `${teamName(team)}是庄家` : `切换${teamName(team)}为庄家`);
-    elements.victory.hidden = !atA;
+    elements.victory.style.visibility = atA ? "visible" : "hidden";
+    elements.victory.setAttribute("aria-hidden", String(!atA));
+    elements.victory.disabled = !atA;
     elements.plus.classList.toggle("is-origin", atCap);
+    elements.plus.classList.toggle("hold-button", atCap);
 
     if (atCap) {
       label.textContent = "回到原点";
@@ -128,8 +133,9 @@ function render() {
       symbol.textContent = atA ? "↗" : "+";
       elements.plus.setAttribute("aria-label", atA ? `${teamName(team)}下一次尖刀` : `${teamName(team)}加分`);
     }
-    elements.minus.querySelector(".button-label").textContent = atA ? "上一次尖刀" : "减分";
-    elements.minus.setAttribute("aria-label", atA ? `${teamName(team)}上一次尖刀` : `${teamName(team)}减分`);
+    const previousLabel = atA ? teamState.attempt === 1 ? "回到 K" : "上一次尖刀" : "减分";
+    elements.minus.querySelector(".button-label").textContent = previousLabel;
+    elements.minus.setAttribute("aria-label", `${teamName(team)}${previousLabel}`);
     elements.progress.textContent = `${String(teamState.level + 1).padStart(2, "0")} / ${LEVELS.length}`;
     elements.ladder.querySelectorAll(".level-chip").forEach((chip, index) => {
       chip.classList.toggle("complete", index < teamState.level);
@@ -212,29 +218,35 @@ function animateFailure(team) {
 
 function showEntry(team) {
   window.clearTimeout(entryTimer);
+  window.clearTimeout(entryLeaveTimer);
   entryOverlay.hidden = true;
+  entryOverlay.classList.remove("is-leaving");
   entryOverlay.dataset.team = team;
   document.getElementById("entry-team").textContent = teamName(team);
   document.getElementById("entry-attempt").textContent = `第 ${state[team].attempt} 次尖刀`;
   entryOverlay.querySelector(".entry-card-icon").textContent = team === "red" ? "♥" : "♠";
   void entryOverlay.offsetWidth;
   entryOverlay.hidden = false;
-  const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 180 : 1250;
-  entryTimer = window.setTimeout(() => { entryOverlay.hidden = true; }, duration);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const duration = reducedMotion ? 180 : 1350;
+  const fadeDuration = reducedMotion ? 20 : 350;
+  entryLeaveTimer = window.setTimeout(() => entryOverlay.classList.add("is-leaving"), duration - fadeDuration);
+  entryTimer = window.setTimeout(() => {
+    entryOverlay.hidden = true;
+    entryOverlay.classList.remove("is-leaving");
+  }, duration);
   announce(`${teamName(team)}第 ${state[team].attempt} 次尖刀`);
 }
 
 function showVictory(team) {
-  window.clearTimeout(victoryTimer);
   victoryOverlay.hidden = true;
+  victoryOverlay.classList.remove("is-leaving");
   victoryOverlay.dataset.team = team;
   document.getElementById("victory-team").textContent = `${teamName(team)}获胜`;
   void victoryOverlay.offsetWidth;
   victoryOverlay.hidden = false;
   spawnParticles({ x: shell.clientWidth / 2, y: shell.clientHeight * .4 }, team, 1, 36);
-  const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 300 : 2000;
-  victoryTimer = window.setTimeout(() => { victoryOverlay.hidden = true; }, duration);
-  announce(`${teamName(team)}获得胜利，开始新一局`);
+  announce(`${teamName(team)}获得胜利，点击开始新一局`);
 }
 
 function applyResult(result, sourceButton) {
@@ -260,9 +272,6 @@ function applyResult(result, sourceButton) {
   if (result.effect.type === "reset") announce("记分板已重置，红队为庄家");
   if (result.effect.type === "settings") syncSettingsDraft();
   if (previous.dealer !== state.dealer && !result.effect.type.includes("advance")) announce(`${teamName(state.dealer)}成为庄家`);
-  if (nativeOrientation && (result.effect.type === "advance" || result.effect.type === "previous") && navigator.vibrate) {
-    navigator.vibrate(result.effect.type === "advance" ? 18 : 10);
-  }
 }
 
 function perform(action, sourceButton = null) {
@@ -303,7 +312,6 @@ function completeHold() {
   if (button.dataset.team) action.team = button.dataset.team;
   suppressClickUntil.set(button, performance.now() + 600);
   cancelHold();
-  if (nativeOrientation && navigator.vibrate) navigator.vibrate([25, 40, 25]);
   perform(action, button);
 }
 
@@ -317,7 +325,8 @@ function startHold(button, event) {
   updateHoldProgress(button, 0);
   const tick = now => {
     if (!hold) return;
-    const progress = Math.min(1, (now - hold.start) / HOLD_DURATION);
+    const duration = button === resetButton ? RESET_HOLD_DURATION : HOLD_DURATION;
+    const progress = Math.min(1, (now - hold.start) / duration);
     updateHoldProgress(button, progress);
     if (progress >= 1) completeHold();
     else hold.frame = requestAnimationFrame(tick);
@@ -425,6 +434,16 @@ resetButton.addEventListener("click", event => event.preventDefault());
 
 orientationButton.addEventListener("click", () => {
   perform({ type: "orientation", orientation: state.orientation === "landscape" ? "portrait" : "landscape" });
+});
+
+document.getElementById("new-game-button").addEventListener("click", () => {
+  victoryOverlay.classList.add("is-leaving");
+  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 20 : 350;
+  window.setTimeout(() => {
+    victoryOverlay.hidden = true;
+    victoryOverlay.classList.remove("is-leaving");
+    restartAnimation(board, "reset-wave", 700);
+  }, delay);
 });
 
 document.getElementById("settings-button").addEventListener("click", openSettings);
