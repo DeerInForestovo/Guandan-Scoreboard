@@ -171,6 +171,32 @@ test("settings validate input, save and reset, and apply a lower cap", async ({ 
   await reachCap(page, "red", 2);
 });
 
+test("settings controls and dirty save button stay on one row", async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, height] of [[844, 390], [390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    const desired = width > height ? "landscape" : "portrait";
+    if (await page.locator("#app-shell").getAttribute("data-orientation") !== desired) {
+      await page.locator("#orientation-button").tap();
+      await page.waitForTimeout(500);
+    }
+    await page.locator("#settings-button").tap();
+    await page.locator("#attempt-input").fill("4");
+    await expect(page.locator(".setting-row")).toHaveCount(1);
+    await expect(page.locator("#save-settings")).toBeVisible();
+    const row = await page.locator(".game-logic-row").boundingBox();
+    const card = await page.locator(".setting-card").boundingBox();
+    for (const selector of ["label[for='attempt-input']", ".number-stepper", ".unlimited-control", "#save-settings"]) {
+      const box = await page.locator(selector).boundingBox();
+      expect(Math.abs(box.y + box.height / 2 - (row.y + row.height / 2))).toBeLessThanOrEqual(2);
+      expect(box.x).toBeGreaterThanOrEqual(card.x - 1);
+      expect(box.x + box.width).toBeLessThanOrEqual(card.x + card.width + 1);
+    }
+    await page.screenshot({ path: testInfo.outputPath(`settings-${width}x${height}.png`) });
+    await page.locator("#settings-back").tap();
+  }
+});
+
 test("unlimited disables stepper and removes the cap", async ({ page }) => {
   await page.locator("#settings-button").tap();
   await page.locator("#unlimited-input").check();

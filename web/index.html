@@ -122,20 +122,20 @@
         <section class="settings-section">
           <h2>游戏逻辑</h2>
           <div class="setting-card">
-            <div class="setting-row">
+            <div class="setting-row game-logic-row">
               <label for="attempt-input">尖刀允许次数</label>
               <div class="number-stepper">
                 <input id="attempt-input" type="text" inputmode="numeric" pattern="[0-9]*" value="3" autocomplete="off" aria-label="尖刀允许次数">
                 <button id="attempt-minus" type="button" aria-label="减少尖刀允许次数">−</button>
                 <button id="attempt-plus" type="button" aria-label="增加尖刀允许次数">+</button>
               </div>
-            </div>
-            <div class="setting-row unlimited-row">
-              <label for="unlimited-input">无限</label>
-              <input class="switch-input" id="unlimited-input" type="checkbox" role="switch">
-            </div>
-            <div class="settings-save-row">
-              <button class="save-settings" id="save-settings" type="button" hidden>保存并重置记分</button>
+              <div class="unlimited-control">
+                <label for="unlimited-input">无限</label>
+                <input class="switch-input" id="unlimited-input" type="checkbox" role="switch">
+              </div>
+              <div class="settings-save-row">
+                <button class="save-settings" id="save-settings" type="button" hidden>保存并重置记分</button>
+              </div>
             </div>
           </div>
         </section>
