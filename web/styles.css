@@ -41,7 +41,6 @@ button:disabled { cursor: default; }
   transform-origin: center;
   touch-action: none;
 }
-.safe-area-probe { position: fixed; inset: 0; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .app-shell.is-pwa { position: fixed; --safe-top: 0px; --safe-right: 0px; --safe-bottom: 0px; --safe-left: 0px; }
 .app-shell.orientation-animated { transition: width .42s ease, height .42s ease, transform .42s cubic-bezier(.2, .8, .2, 1); }
 .screen { position: absolute; inset: 0; z-index: 1; }
@@ -164,7 +163,7 @@ button:disabled { cursor: default; }
 .score-button.is-origin { color: #ffd9c9; border-color: rgba(255,139,92,.7); background: linear-gradient(135deg, rgba(116,37,31,.94), rgba(61,23,29,.96)); box-shadow: 0 0 24px rgba(255,91,70,.14); animation: originMorph .45s ease; }
 .score-button.is-origin::before { background: linear-gradient(90deg, rgba(255,91,70,.35), rgba(255,91,70,.08)); }
 .button-symbol { position: relative; display: grid; place-items: center; width: 26px; height: 26px; flex: 0 0 26px; font-size: 24px; font-weight: 300; line-height: 1; }
-.origin-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.origin-icon { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .button-label { position: relative; font-size: 13px; font-weight: 650; letter-spacing: .07em; white-space: nowrap; }
 .score-button.is-holding .button-label, .victory-button.is-holding .button-label { animation: holdLabelShake .23s -.06s linear infinite !important; }
 .score-button.is-holding .button-symbol, .victory-button.is-holding .button-symbol { animation: holdIconShake .19s -.11s linear infinite !important; }

@@ -41,7 +41,7 @@ test.beforeEach(async ({ page }) => {
 test("Chinese UI has thirteen levels and consistent basic elements", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "掼蛋记分板", exact: true })).toBeVisible();
   await expect(page.locator("meta[name='apple-mobile-web-app-status-bar-style']")).toHaveAttribute("content", "black");
-  await expect(page.locator("meta[name='viewport']")).toHaveAttribute("content", /maximum-scale=1\.0, user-scalable=no/);
+  await expect(page.locator("meta[name='viewport']")).toHaveAttribute("content", /maximum-scale=1\.0, user-scalable=no, viewport-fit=contain/);
   await expect(page.locator("body")).toHaveCSS("touch-action", "none");
   const gesturesBlocked = await page.evaluate(() => {
     const gesture = new Event("gesturestart", { cancelable: true });
@@ -95,6 +95,7 @@ test("A entry, next attempt, previous attempt and return to K", async ({ page })
   await expect(page.locator("#red-victory")).toBeVisible();
   await expect(page.locator("#red-plus .button-label")).toHaveText("下一次尖刀");
   await expect(page.locator("#red-plus .origin-icon")).toBeVisible();
+  await expect(page.locator("#red-minus .origin-icon")).toBeVisible();
   await expect(page.locator("#red-plus .button-symbol")).not.toContainText("↗");
   await expect(page.locator("#red-minus .button-label")).toHaveText("回到 K");
   await page.locator("#red-plus").tap();
@@ -264,21 +265,13 @@ test("manual visual orientation survives viewport rotation and reload", async ({
   await expect(page.locator("#app-shell")).toHaveAttribute("data-orientation", "landscape");
   await expect(page.locator("#orientation-label")).toHaveText("切换竖屏");
   await expect(page.locator("#app-shell")).toHaveCSS("transform", /matrix\(0, 1, -1, 0/);
-  await page.locator("#safe-area-probe").evaluate(element => {
-    element.style.padding = "20px 20px 10px 30px";
-    window.dispatchEvent(new Event("resize"));
-  });
   const safeLayout = await page.locator("#app-shell").evaluate(element => ({
     left: parseFloat(element.style.left),
     top: parseFloat(element.style.top),
     width: parseFloat(element.style.width),
     height: parseFloat(element.style.height)
   }));
-  expect(safeLayout).toEqual({ left: 200, top: 427, width: 814, height: 340 });
-  await page.locator("#safe-area-probe").evaluate(element => {
-    element.style.padding = "0px";
-    window.dispatchEvent(new Event("resize"));
-  });
+  expect(safeLayout).toEqual({ left: 50, top: 50, width: 844, height: 390 });
   await page.locator("#orientation-button").tap();
   await expect(page.locator("#app-shell")).toHaveAttribute("data-orientation", "portrait");
   await expect(page.locator("#orientation-label")).toHaveText("切换横屏");

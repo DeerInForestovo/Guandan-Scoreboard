@@ -16,9 +16,8 @@ const HOLD_DURATION = 1000;
 const RESET_HOLD_DURATION = 1000;
 const RING_LENGTH = 113.1;
 const ORIGIN_ICON = '<svg class="origin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
-const NEXT_ATTEMPT_ICON = '<svg class="origin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><path d="M8 6h10v10"/></svg>';
+const PLUS_ICON = '<svg class="origin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const shell = document.getElementById("app-shell");
-const safeAreaProbe = document.getElementById("safe-area-probe");
 const board = document.getElementById("board");
 const particleLayer = document.getElementById("particle-layer");
 const announcer = document.getElementById("announcer");
@@ -116,8 +115,7 @@ function render() {
     } else {
       delete elements.plus.dataset.holdAction;
       label.textContent = atA ? "下一次尖刀" : "加分";
-      if (atA) symbol.innerHTML = NEXT_ATTEMPT_ICON;
-      else symbol.textContent = "+";
+      symbol.innerHTML = PLUS_ICON;
       elements.plus.setAttribute("aria-label", atA ? `${teamName(team)}下一次尖刀` : `${teamName(team)}加分`);
     }
     const previousLabel = atA ? teamState.attempt === 1 ? "回到 K" : "上一次尖刀" : "减分";
@@ -326,14 +324,8 @@ function applyOrientationLayout(animate = false) {
     shell.style.transform = "none";
     nativeOrientation.setOrientation(state.orientation);
   } else {
-    const probeStyle = getComputedStyle(safeAreaProbe);
-    const inset = side => parseFloat(probeStyle[side]) || 0;
-    const leftInset = inset("paddingLeft");
-    const rightInset = inset("paddingRight");
-    const topInset = inset("paddingTop");
-    const bottomInset = inset("paddingBottom");
-    const viewportWidth = window.innerWidth - leftInset - rightInset;
-    const viewportHeight = window.innerHeight - topInset - bottomInset;
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
     const physicalLandscape = viewportWidth >= viewportHeight;
     const desiredLandscape = state.orientation === "landscape";
     const rotate = physicalLandscape !== desiredLandscape;
@@ -341,8 +333,8 @@ function applyOrientationLayout(animate = false) {
     const logicalHeight = rotate ? viewportWidth : viewportHeight;
     shell.style.width = `${logicalWidth}px`;
     shell.style.height = `${logicalHeight}px`;
-    shell.style.left = `${leftInset + viewportWidth / 2}px`;
-    shell.style.top = `${topInset + viewportHeight / 2}px`;
+    shell.style.left = "50%";
+    shell.style.top = "50%";
     shell.style.transform = `translate(-50%, -50%) rotate(${rotate ? 90 : 0}deg)`;
   }
   if (animate) window.setTimeout(() => shell.classList.remove("orientation-animated"), 460);

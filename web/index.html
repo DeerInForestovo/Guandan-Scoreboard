@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=contain">
   <meta name="theme-color" content="#080d18">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,6 @@
   <title>掼蛋记分板</title>
 </head>
 <body>
-  <div class="safe-area-probe" id="safe-area-probe" aria-hidden="true"></div>
   <div class="app-shell" id="app-shell" data-orientation="landscape">
     <div class="ambient" aria-hidden="true">
       <div class="glow red"></div>
@@ -73,7 +72,7 @@
                 <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
               </button>
               <button class="score-button plus" id="red-plus" type="button" data-team="red" aria-label="红队加分"><span class="button-symbol" aria-hidden="true">+</span><span class="button-label">加分</span><span class="hold-mini-ring" aria-hidden="true"></span></button>
-              <button class="score-button minus" id="red-minus" type="button" data-team="red" aria-label="红队减分"><span class="button-symbol" aria-hidden="true">−</span><span class="button-label">减分</span></button>
+              <button class="score-button minus" id="red-minus" type="button" data-team="red" aria-label="红队减分"><span class="button-symbol" aria-hidden="true"><svg class="origin-icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span><span class="button-label">减分</span></button>
             </div>
             <div class="card-effects" id="red-effects" aria-hidden="true"></div>
           </section>
@@ -99,7 +98,7 @@
                 <span class="button-symbol" aria-hidden="true">♛</span><span class="button-label">获得胜利</span><span class="hold-mini-ring" aria-hidden="true"></span>
               </button>
               <button class="score-button plus" id="blue-plus" type="button" data-team="blue" aria-label="蓝队加分"><span class="button-symbol" aria-hidden="true">+</span><span class="button-label">加分</span><span class="hold-mini-ring" aria-hidden="true"></span></button>
-              <button class="score-button minus" id="blue-minus" type="button" data-team="blue" aria-label="蓝队减分"><span class="button-symbol" aria-hidden="true">−</span><span class="button-label">减分</span></button>
+              <button class="score-button minus" id="blue-minus" type="button" data-team="blue" aria-label="蓝队减分"><span class="button-symbol" aria-hidden="true"><svg class="origin-icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span><span class="button-label">减分</span></button>
             </div>
             <div class="card-effects" id="blue-effects" aria-hidden="true"></div>
           </section>
