@@ -28,7 +28,7 @@ ANDROID_HOME=/path/to/sdk ANDROID_SDK_ROOT=/path/to/sdk npm run build
 cd android && ./gradlew test lintRelease
 ```
 
-- Android 使用现有包名和签名以支持覆盖升级，新版本递增 `versionCode` 和 `versionName`。
+- Android 使用现有包名和签名以支持覆盖升级，新版本递增 `versionCode` 和 `versionName`；每次测试构建也必须同时递增，不能复用旧版本号。
 - 签名材料放在仓库外，默认目录为 `~/.guandan-scoreboard/signing`。不得提交、打印或传输密码和私钥。
 - 修改任何 iOS 部署资源后递增 `ios/sw.js` 的 `CACHE_NAME`，并验证在线更新、断网刷新和本地状态恢复。
 - 布局至少覆盖 `390×844、844×390、430×932、932×430、375×667、667×375、320×568、568×320`，同时检查 A 级完整按钮组。
