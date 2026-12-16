@@ -6,12 +6,12 @@
 
 向 GitHub Release 上传以下两个文件：
 
-- `Guandan-Scoreboard-Android-v<versionName>.apk`：带版本号的 Android 安装包，例如当前 `Guandan-Scoreboard-Android-v2.0.2.apk`。
+- `Guandan-Scoreboard-Android-v<versionName>.apk`：带版本号的 Android 安装包，例如当前 `Guandan-Scoreboard-Android-v1.0.0.apk`。
 - `Guandan-Scoreboard-iOS-PWA.zip`：iPhone 网页应用部署包。
 
 ## 版本号约定
 
-正式发布时可以把 GitHub Release 标签、Android `versionName` 和 npm 版本统一改为 `1.0.0`。Android 的 `versionCode` 是系统判断升级顺序的整数，每次发布都必须递增，不能随 `versionName` 回退。iPhone PWA 没有原生安装版本号，以 Release 标签和 Service Worker 缓存版本管理更新。
+正式发布时可以把 GitHub Release 标签、Android `versionName` 和 npm 版本统一改为 `1.0.0`。Android 的 `versionCode` 是系统判断升级顺序的整数，后续每次发布都必须递增，不能随 `versionName` 回退；若用户先卸载全部旧测试版，则允许在全新发布时重新从 1 开始。iPhone PWA 没有原生安装版本号，以 Release 标签和 Service Worker 缓存版本管理更新。
 
 ## Android 安装
 
