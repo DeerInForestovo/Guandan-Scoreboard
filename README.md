@@ -6,7 +6,7 @@
 
 向 GitHub Release 上传以下两个文件：
 
-- `Guandan-Scoreboard-Android-v<versionName>.apk`：带版本号的 Android 安装包，例如当前 `Guandan-Scoreboard-Android-v2.0.1.apk`。
+- `Guandan-Scoreboard-Android-v<versionName>.apk`：带版本号的 Android 安装包，例如当前 `Guandan-Scoreboard-Android-v2.0.2.apk`。
 - `Guandan-Scoreboard-iOS-PWA.zip`：iPhone 网页应用部署包。
 
 ## 版本号约定

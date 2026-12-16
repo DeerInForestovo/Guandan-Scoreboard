@@ -123,11 +123,9 @@ button:disabled { cursor: default; }
 .team-card.blue { --team: var(--blue); --team-bright: var(--blue-bright); --team-rgb: var(--blue-rgb); }
 .team-card::before { content: ""; position: absolute; z-index: -1; width: 280px; height: 280px; right: -100px; top: -110px; border: 1px solid rgba(var(--team-rgb), .13); border-radius: 50%; box-shadow: 0 0 0 44px rgba(var(--team-rgb), .025), 0 0 0 88px rgba(var(--team-rgb), .018); }
 .team-card::after { content: attr(data-watermark); position: absolute; z-index: -1; right: 20px; top: 36px; color: rgba(var(--team-rgb), .035); font-family: Georgia, serif; font-size: min(24vw, 270px); line-height: 1; transform: rotate(10deg); }
-.dealer-frame { position: absolute; z-index: 4; inset: 0; overflow: hidden; border: 2px solid rgba(var(--team-rgb), .72); border-radius: inherit; box-shadow: inset 0 0 16px rgba(var(--team-rgb), .16), 0 0 16px rgba(var(--team-rgb), .18); opacity: 0; pointer-events: none; transition: opacity .4s; }
-.dealer-frame::before { content: ""; position: absolute; inset: -100%; background: conic-gradient(from 0deg, transparent 0 24%, rgba(var(--team-rgb), .03) 30%, rgba(var(--team-rgb), .28) 35%, rgba(255,255,255,.32) 37%, rgba(var(--team-rgb), .04) 42%, transparent 50% 100%); transform: rotate(0); will-change: transform; }
+.dealer-frame { position: absolute; z-index: 4; inset: 0; border: 2px solid rgba(var(--team-rgb), .72); border-radius: inherit; box-shadow: inset 0 0 14px rgba(var(--team-rgb), .14), 0 0 14px rgba(var(--team-rgb), .16); opacity: 0; pointer-events: none; transition: opacity .4s; }
 .team-card.is-dealer { border-color: rgba(var(--team-rgb), .75); background: radial-gradient(ellipse at 50% 35%, rgba(var(--team-rgb), .24), transparent 60%), linear-gradient(145deg, rgba(var(--team-rgb), .13), rgba(16,23,38,.88) 52%, rgba(13,20,34,.94)); box-shadow: inset 0 0 32px rgba(var(--team-rgb), .1), 0 0 18px rgba(var(--team-rgb), .16), 0 10px 28px rgba(var(--team-rgb), .12); }
-.team-card.is-dealer .dealer-frame { opacity: 1; }
-.team-card.is-dealer .dealer-frame::before { animation: dealerAngle 7s linear infinite; }
+.team-card.is-dealer .dealer-frame { opacity: 1; animation: dealerPulse 3.2s ease-in-out infinite; will-change: opacity; }
 .team-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 9px; }
 .team-header, .score-zone, .score-controls { transition: opacity .3s; }
 .team-card:not(.is-dealer) :is(.team-header, .score-zone, .score-controls) { opacity: .62; }
@@ -372,7 +370,7 @@ button:disabled { cursor: default; }
 @keyframes overlayOut { to { opacity: 0; } }
 @keyframes crownPulse { 0%,100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 20px rgba(var(--gold-rgb), .3)); } 50% { transform: translateY(-8px) scale(1.05); filter: drop-shadow(0 0 34px rgba(var(--gold-rgb), .55)); } }
 @keyframes newGamePulse { 0%,100% { box-shadow: 0 0 20px rgba(var(--gold-rgb), .12); } 50% { box-shadow: 0 0 36px rgba(var(--gold-rgb), .34); } }
-@keyframes dealerAngle { to { transform: rotate(360deg); } }
+@keyframes dealerPulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 @keyframes resetSpin { to { transform: rotate(-360deg); } }
 @keyframes scorePop { 0% { transform: scale(1); } 38% { transform: scale(1.17) translateY(-7px); color: var(--team-bright); } 100% { transform: scale(1); } }
 @keyframes scoreDrop { 0%,100% { transform: translateX(0) scale(1); } 25% { transform: translateX(-9px) scale(.94); color: var(--team-bright); } 50% { transform: translateX(7px) scale(.96); } 75% { transform: translateX(-3px) scale(1); } }

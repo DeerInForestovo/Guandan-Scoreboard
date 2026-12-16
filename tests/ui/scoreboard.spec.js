@@ -67,8 +67,8 @@ test("advance changes dealer while correction leaves it unchanged", async ({ pag
   await expect(page.locator("#blue-card")).toHaveClass(/is-dealer/);
   await expect(page.locator("#red-card")).toHaveCSS("filter", "none");
   await expect(page.locator("#blue-card")).toHaveCSS("filter", "none");
-  const dealerAnimation = await page.locator("#blue-card .dealer-frame").evaluate(element => getComputedStyle(element, "::before").animationName);
-  expect(dealerAnimation).toBe("dealerAngle");
+  const dealerAnimation = await page.locator("#blue-card .dealer-frame").evaluate(element => getComputedStyle(element).animationName);
+  expect(dealerAnimation).toBe("dealerPulse");
   await page.locator("#blue-minus").tap();
   await expect(page.locator("#blue-score")).toHaveText("2");
   await expect(page.locator("#blue-dealer")).toHaveText("庄");
