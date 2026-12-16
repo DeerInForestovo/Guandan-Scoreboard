@@ -289,6 +289,7 @@ test("native bridge receives initial and manual orientation", async ({ page }) =
     window.AndroidOrientation = { setOrientation: value => window.orientationCalls.push(value) };
   });
   await page.reload();
+  await expect(page.locator("meta[name='viewport']")).toHaveAttribute("content", /viewport-fit=cover/);
   const initial = await page.evaluate(() => window.orientationCalls.at(-1));
   expect(initial).toBe("landscape");
   await page.locator("#orientation-button").tap();

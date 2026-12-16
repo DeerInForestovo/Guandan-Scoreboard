@@ -36,6 +36,10 @@ const saveSettingsButton = document.getElementById("save-settings");
 const nativeOrientation = window.AndroidOrientation && typeof window.AndroidOrientation.setOrientation === "function"
   ? window.AndroidOrientation
   : null;
+if (nativeOrientation) {
+  const viewport = document.querySelector('meta[name="viewport"]');
+  viewport.setAttribute("content", viewport.getAttribute("content").replace("viewport-fit=contain", "viewport-fit=cover"));
+}
 
 const ui = Object.fromEntries(TEAMS.map(team => [team, {
   card: document.getElementById(`${team}-card`),

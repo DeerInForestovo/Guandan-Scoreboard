@@ -19,6 +19,7 @@ public class MainActivity extends BridgeActivity {
         getWindow().setStatusBarColor(Color.parseColor("#080d18"));
         getWindow().setNavigationBarColor(Color.parseColor("#080d18"));
         getWindow().getDecorView().setBackgroundColor(Color.parseColor("#080d18"));
+        getBridge().getWebView().setBackgroundColor(Color.parseColor("#080d18"));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getBridge().getWebView().addJavascriptInterface(new OrientationBridge(), "AndroidOrientation");
         hideSystemBars();
