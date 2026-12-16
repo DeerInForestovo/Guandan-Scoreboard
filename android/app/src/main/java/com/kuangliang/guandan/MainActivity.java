@@ -1,6 +1,7 @@
 package com.kuangliang.guandan;
 
 import android.content.pm.ActivityInfo;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -15,6 +16,9 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        getWindow().setStatusBarColor(Color.parseColor("#080d18"));
+        getWindow().setNavigationBarColor(Color.parseColor("#080d18"));
+        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#080d18"));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getBridge().getWebView().addJavascriptInterface(new OrientationBridge(), "AndroidOrientation");
         hideSystemBars();
