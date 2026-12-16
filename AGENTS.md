@@ -36,6 +36,7 @@ cd android && ./gradlew test lintRelease
 - 所有操作只使用视觉反馈，不添加震动、声音或相关原生权限。
 - 持续动画优先使用 `transform` 和 `opacity`；不得对整队卡片做 `filter` 过渡，也不得逐帧修改渐变角度或大面积遮罩。
 - iOS 状态栏使用不透明黑色，视口使用 `viewport-fit=contain`，由系统先提供完整可见区域；PWA 内部不得重复应用安全区内边距或按机型写死偏移。
+- Android 当前使用 `viewport-fit=cover` 和深色 WebView 背景。已知部分机型会失去摄像头、刘海或状态栏避让，发布文档必须保留此缺陷说明，后续通过原生安全区方案修复。
 - iOS 不支持的能力直接省略并写入交付说明，不增加原生绕过方案。
 
 ## 文档与交付
